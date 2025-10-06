@@ -1,0 +1,389 @@
+<?xml version="1.0"?>
+<rdf:RDF xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
+         xmlns:xsd="http://www.w3.org/2001/XMLSchema#"
+         xmlns:rdfs="http://www.w3.org/2000/01/rdf-schema#"
+         xmlns:owl="http://www.w3.org/2002/07/owl#"
+         xml:base="http://www.bookstore.org/ontology.owl"
+         xmlns="http://www.bookstore.org/ontology.owl#"
+         xmlns:swrl="http://www.w3.org/2003/11/swrl#">
+
+<owl:Ontology rdf:about="http://www.bookstore.org/ontology.owl"/>
+
+<owl:ObjectProperty rdf:about="#Purchases">
+  <rdfs:domain rdf:resource="#Customer"/>
+  <rdfs:range rdf:resource="#Book"/>
+</owl:ObjectProperty>
+
+<owl:ObjectProperty rdf:about="#WorksAt">
+  <rdfs:domain rdf:resource="#Employee"/>
+  <rdfs:range rdf:resource="#Inventory"/>
+</owl:ObjectProperty>
+
+<owl:ObjectProperty rdf:about="#ContainsBook">
+  <rdfs:domain rdf:resource="#Order"/>
+  <rdfs:range rdf:resource="#Book"/>
+</owl:ObjectProperty>
+
+<owl:ObjectProperty rdf:about="#HasBook">
+  <rdfs:domain rdf:resource="#Inventory"/>
+  <rdfs:range rdf:resource="#Book"/>
+</owl:ObjectProperty>
+
+<owl:DatatypeProperty rdf:about="#HasTitle">
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+  <rdfs:domain rdf:resource="#Book"/>
+  <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+</owl:DatatypeProperty>
+
+<owl:DatatypeProperty rdf:about="#HasAuthor">
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+  <rdfs:domain rdf:resource="#Book"/>
+  <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+</owl:DatatypeProperty>
+
+<owl:DatatypeProperty rdf:about="#HasGenre">
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+  <rdfs:domain rdf:resource="#Book"/>
+  <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+</owl:DatatypeProperty>
+
+<owl:DatatypeProperty rdf:about="#HasPrice">
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+  <rdfs:domain rdf:resource="#Book"/>
+  <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#decimal"/>
+</owl:DatatypeProperty>
+
+<owl:DatatypeProperty rdf:about="#AvailableQuantity">
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+  <rdfs:domain rdf:resource="#Book"/>
+  <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#integer"/>
+</owl:DatatypeProperty>
+
+<owl:DatatypeProperty rdf:about="#HasCustomerID">
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+  <rdfs:domain rdf:resource="#Customer"/>
+  <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+</owl:DatatypeProperty>
+
+<owl:DatatypeProperty rdf:about="#HasName">
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+  <rdfs:domain rdf:resource="#Customer"/>
+  <rdfs:domain rdf:resource="#Employee"/>
+  <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+</owl:DatatypeProperty>
+
+<owl:DatatypeProperty rdf:about="#HasEmployeeID">
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+  <rdfs:domain rdf:resource="#Employee"/>
+  <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+</owl:DatatypeProperty>
+
+<owl:DatatypeProperty rdf:about="#HasOrderID">
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+  <rdfs:domain rdf:resource="#Order"/>
+  <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+</owl:DatatypeProperty>
+
+<owl:DatatypeProperty rdf:about="#OrderDate">
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+  <rdfs:domain rdf:resource="#Order"/>
+  <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+</owl:DatatypeProperty>
+
+<owl:DatatypeProperty rdf:about="#InventoryCapacity">
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+  <rdfs:domain rdf:resource="#Inventory"/>
+  <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#integer"/>
+</owl:DatatypeProperty>
+
+<owl:DatatypeProperty rdf:about="#LowStockThreshold">
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+  <rdfs:domain rdf:resource="#Inventory"/>
+  <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#integer"/>
+</owl:DatatypeProperty>
+
+<owl:Class rdf:about="#Book">
+  <rdfs:subClassOf rdf:resource="http://www.w3.org/2002/07/owl#Thing"/>
+</owl:Class>
+
+<owl:Class rdf:about="#Customer">
+  <rdfs:subClassOf rdf:resource="http://www.w3.org/2002/07/owl#Thing"/>
+</owl:Class>
+
+<owl:Class rdf:about="#Employee">
+  <rdfs:subClassOf rdf:resource="http://www.w3.org/2002/07/owl#Thing"/>
+</owl:Class>
+
+<owl:Class rdf:about="#Order">
+  <rdfs:subClassOf rdf:resource="http://www.w3.org/2002/07/owl#Thing"/>
+</owl:Class>
+
+<owl:Class rdf:about="#Inventory">
+  <rdfs:subClassOf rdf:resource="http://www.w3.org/2002/07/owl#Thing"/>
+</owl:Class>
+
+<owl:Class rdf:about="#LowStockBook">
+  <rdfs:subClassOf rdf:resource="#Book"/>
+</owl:Class>
+
+<owl:Class rdf:about="#BestSellingBook">
+  <rdfs:subClassOf rdf:resource="#Book"/>
+</owl:Class>
+
+<owl:NamedIndividual rdf:about="#MainInventory">
+  <rdf:type rdf:resource="#Inventory"/>
+  <HasBook rdf:resource="#Book_1"/>
+  <HasBook rdf:resource="#Book_2"/>
+  <HasBook rdf:resource="#Book_3"/>
+  <HasBook rdf:resource="#Book_4"/>
+  <HasBook rdf:resource="#Book_5"/>
+  <InventoryCapacity rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1000</InventoryCapacity>
+  <LowStockThreshold rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">5</LowStockThreshold>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Book_1">
+  <rdf:type rdf:resource="#Book"/>
+  <rdf:type rdf:resource="#BestSellingBook"/>
+  <HasTitle rdf:datatype="http://www.w3.org/2001/XMLSchema#string">The Hobbit</HasTitle>
+  <HasAuthor rdf:datatype="http://www.w3.org/2001/XMLSchema#string">J.R.R. Tolkien</HasAuthor>
+  <HasGenre rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Fantasy</HasGenre>
+  <AvailableQuantity rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">52</AvailableQuantity>
+  <HasPrice rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">16.15</HasPrice>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Book_2">
+  <rdf:type rdf:resource="#Book"/>
+  <rdf:type rdf:resource="#BestSellingBook"/>
+  <rdf:type rdf:resource="#LowStockBook"/>
+  <HasTitle rdf:datatype="http://www.w3.org/2001/XMLSchema#string">1984</HasTitle>
+  <HasAuthor rdf:datatype="http://www.w3.org/2001/XMLSchema#string">George Orwell</HasAuthor>
+  <HasGenre rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Dystopian</HasGenre>
+  <HasPrice rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">12.5</HasPrice>
+  <AvailableQuantity rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">0</AvailableQuantity>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Book_3">
+  <rdf:type rdf:resource="#Book"/>
+  <rdf:type rdf:resource="#BestSellingBook"/>
+  <rdf:type rdf:resource="#LowStockBook"/>
+  <HasTitle rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Pride and Prejudice</HasTitle>
+  <HasAuthor rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Jane Austen</HasAuthor>
+  <HasGenre rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Romance</HasGenre>
+  <HasPrice rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">9.95</HasPrice>
+  <AvailableQuantity rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2</AvailableQuantity>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Book_4">
+  <rdf:type rdf:resource="#Book"/>
+  <rdf:type rdf:resource="#BestSellingBook"/>
+  <rdf:type rdf:resource="#LowStockBook"/>
+  <HasTitle rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Dune</HasTitle>
+  <HasAuthor rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Frank Herbert</HasAuthor>
+  <HasGenre rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Sci-Fi</HasGenre>
+  <HasPrice rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">18.0</HasPrice>
+  <AvailableQuantity rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">0</AvailableQuantity>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Book_5">
+  <rdf:type rdf:resource="#Book"/>
+  <rdf:type rdf:resource="#BestSellingBook"/>
+  <HasTitle rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Cosmos</HasTitle>
+  <HasAuthor rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Carl Sagan</HasAuthor>
+  <HasGenre rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Science</HasGenre>
+  <HasPrice rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">20.4</HasPrice>
+  <AvailableQuantity rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">6</AvailableQuantity>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Customer_Onto_1">
+  <rdf:type rdf:resource="#Customer"/>
+  <Purchases rdf:resource="#Book_2"/>
+  <Purchases rdf:resource="#Book_5"/>
+  <rdf:type rdf:resource="#Employee"/>
+  <HasName rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Customer 1</HasName>
+  <HasCustomerID rdf:datatype="http://www.w3.org/2001/XMLSchema#string">C1</HasCustomerID>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Customer_Onto_2">
+  <rdf:type rdf:resource="#Customer"/>
+  <Purchases rdf:resource="#Book_5"/>
+  <Purchases rdf:resource="#Book_1"/>
+  <Purchases rdf:resource="#Book_3"/>
+  <rdf:type rdf:resource="#Employee"/>
+  <HasName rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Customer 2</HasName>
+  <HasCustomerID rdf:datatype="http://www.w3.org/2001/XMLSchema#string">C2</HasCustomerID>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Customer_Onto_3">
+  <rdf:type rdf:resource="#Customer"/>
+  <Purchases rdf:resource="#Book_1"/>
+  <Purchases rdf:resource="#Book_3"/>
+  <Purchases rdf:resource="#Book_2"/>
+  <rdf:type rdf:resource="#Employee"/>
+  <HasName rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Customer 3</HasName>
+  <HasCustomerID rdf:datatype="http://www.w3.org/2001/XMLSchema#string">C3</HasCustomerID>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Customer_Onto_4">
+  <rdf:type rdf:resource="#Customer"/>
+  <Purchases rdf:resource="#Book_4"/>
+  <Purchases rdf:resource="#Book_2"/>
+  <Purchases rdf:resource="#Book_3"/>
+  <rdf:type rdf:resource="#Employee"/>
+  <HasName rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Customer 4</HasName>
+  <HasCustomerID rdf:datatype="http://www.w3.org/2001/XMLSchema#string">C4</HasCustomerID>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Customer_Onto_5">
+  <rdf:type rdf:resource="#Customer"/>
+  <Purchases rdf:resource="#Book_3"/>
+  <Purchases rdf:resource="#Book_1"/>
+  <rdf:type rdf:resource="#Employee"/>
+  <HasName rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Customer 5</HasName>
+  <HasCustomerID rdf:datatype="http://www.w3.org/2001/XMLSchema#string">C5</HasCustomerID>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Customer_Onto_6">
+  <rdf:type rdf:resource="#Customer"/>
+  <Purchases rdf:resource="#Book_3"/>
+  <Purchases rdf:resource="#Book_5"/>
+  <Purchases rdf:resource="#Book_1"/>
+  <Purchases rdf:resource="#Book_2"/>
+  <rdf:type rdf:resource="#Employee"/>
+  <HasName rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Customer 6</HasName>
+  <HasCustomerID rdf:datatype="http://www.w3.org/2001/XMLSchema#string">C6</HasCustomerID>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Employee_Onto_1">
+  <rdf:type rdf:resource="#Employee"/>
+  <WorksAt rdf:resource="#MainInventory"/>
+  <rdf:type rdf:resource="#Customer"/>
+  <HasName rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Employee 1</HasName>
+  <HasEmployeeID rdf:datatype="http://www.w3.org/2001/XMLSchema#string">E1</HasEmployeeID>
+</owl:NamedIndividual>
+
+<swrl:Variable rdf:about="urn:swrl#inv"/>
+
+<swrl:Variable rdf:about="urn:swrl#book"/>
+
+<swrl:Variable rdf:about="urn:swrl#qty"/>
+
+<swrl:Variable rdf:about="urn:swrl#threshold"/>
+
+<swrl:Variable rdf:about="urn:swrl#c"/>
+
+<swrl:Imp>
+  <swrl:body>
+    <rdf:Description>
+      <rdf:first>
+        <swrl:ClassAtom>
+          <swrl:classPredicate rdf:resource="#Customer"/>
+          <swrl:argument1 rdf:resource="urn:swrl#c"/>
+        </swrl:ClassAtom>
+      </rdf:first>
+      <rdf:rest>
+        <rdf:Description>
+          <rdf:first>
+            <swrl:IndividualPropertyAtom>
+              <swrl:propertyPredicate rdf:resource="#Purchases"/>
+              <swrl:argument1 rdf:resource="urn:swrl#c"/>
+              <swrl:argument2 rdf:resource="urn:swrl#book"/>
+            </swrl:IndividualPropertyAtom>
+          </rdf:first>
+          <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+        </rdf:Description>
+      </rdf:rest>
+    </rdf:Description>
+  </swrl:body>
+  <swrl:head>
+    <rdf:Description>
+      <rdf:first>
+        <swrl:ClassAtom>
+          <swrl:classPredicate rdf:resource="#BestSellingBook"/>
+          <swrl:argument1 rdf:resource="urn:swrl#book"/>
+        </swrl:ClassAtom>
+      </rdf:first>
+      <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+    </rdf:Description>
+  </swrl:head>
+</swrl:Imp>
+
+<swrl:Imp>
+  <swrl:body>
+    <rdf:Description>
+      <rdf:first>
+        <swrl:ClassAtom>
+          <swrl:classPredicate rdf:resource="#Inventory"/>
+          <swrl:argument1 rdf:resource="urn:swrl#inv"/>
+        </swrl:ClassAtom>
+      </rdf:first>
+      <rdf:rest>
+        <rdf:Description>
+          <rdf:first>
+            <swrl:IndividualPropertyAtom>
+              <swrl:propertyPredicate rdf:resource="#HasBook"/>
+              <swrl:argument1 rdf:resource="urn:swrl#inv"/>
+              <swrl:argument2 rdf:resource="urn:swrl#book"/>
+            </swrl:IndividualPropertyAtom>
+          </rdf:first>
+          <rdf:rest>
+            <rdf:Description>
+              <rdf:first>
+                <swrl:DatavaluedPropertyAtom>
+                  <swrl:propertyPredicate rdf:resource="#AvailableQuantity"/>
+                  <swrl:argument1 rdf:resource="urn:swrl#book"/>
+                  <swrl:argument2 rdf:resource="urn:swrl#qty"/>
+                </swrl:DatavaluedPropertyAtom>
+              </rdf:first>
+              <rdf:rest>
+                <rdf:Description>
+                  <rdf:first>
+                    <swrl:DatavaluedPropertyAtom>
+                      <swrl:propertyPredicate rdf:resource="#LowStockThreshold"/>
+                      <swrl:argument1 rdf:resource="urn:swrl#inv"/>
+                      <swrl:argument2 rdf:resource="urn:swrl#threshold"/>
+                    </swrl:DatavaluedPropertyAtom>
+                  </rdf:first>
+                  <rdf:rest>
+                    <rdf:Description>
+                      <rdf:first>
+                        <swrl:BuiltinAtom>
+                          <swrl:builtin rdf:resource="http://www.w3.org/2003/11/swrlb#lessThan"/>
+                          <swrl:arguments>
+                            <rdf:Description>
+                              <rdf:first rdf:resource="urn:swrl#qty"/>
+                              <rdf:rest>
+                                <rdf:Description>
+                                  <rdf:first rdf:resource="urn:swrl#threshold"/>
+                                  <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+                                </rdf:Description>
+                              </rdf:rest>
+                            </rdf:Description>
+                          </swrl:arguments>
+                        </swrl:BuiltinAtom>
+                      </rdf:first>
+                      <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+                    </rdf:Description>
+                  </rdf:rest>
+                </rdf:Description>
+              </rdf:rest>
+            </rdf:Description>
+          </rdf:rest>
+        </rdf:Description>
+      </rdf:rest>
+    </rdf:Description>
+  </swrl:body>
+  <swrl:head>
+    <rdf:Description>
+      <rdf:first>
+        <swrl:ClassAtom>
+          <swrl:classPredicate rdf:resource="#LowStockBook"/>
+          <swrl:argument1 rdf:resource="urn:swrl#book"/>
+        </swrl:ClassAtom>
+      </rdf:first>
+      <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+    </rdf:Description>
+  </swrl:head>
+</swrl:Imp>
+
+
+</rdf:RDF>
